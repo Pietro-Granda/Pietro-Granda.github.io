@@ -20,7 +20,7 @@
   body{font-family:'Jost',sans-serif;font-weight:400;font-size:17px;color:var(--inchiostro);background:var(--crema);line-height:1.75;-webkit-font-smoothing:antialiased}
   ::selection{background:var(--oro-chiaro);color:var(--verde-profondo)}
   .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-  .eyebrow{font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro-testo);font-weight:500}
+  .eyebrow{font-size:12.5px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--oro-testo);font-weight:500}
   .rule{width:56px;height:1px;background:var(--oro);margin:26px auto}
 
   header{position:absolute;top:0;left:0;right:0;z-index:10;padding:34px 0}
@@ -36,17 +36,17 @@
 
   .hero{background:var(--verde-profondo);color:var(--crema);padding:210px 0 150px;text-align:center;position:relative;overflow:hidden}
   .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 720px 460px at 50% 38%,rgba(203,180,136,.14),transparent 70%)}
-  .hero .arco{position:absolute;left:50%;top:110px;transform:translateX(-50%);width:min(560px,86vw);height:640px;border:1px solid rgba(203,180,136,.38);border-radius:280px 280px 0 0;pointer-events:none}
+  .hero .arco{position:absolute;left:50%;top:110px;transform:translateX(-50%);width:min(560px,86vw);height:740px;border:1px solid rgba(203,180,136,.38);border-radius:280px 280px 0 0;pointer-events:none}
   .hero .arco::after{content:"";position:absolute;inset:14px;border:1px solid rgba(203,180,136,.18);border-radius:266px 266px 0 0}
-  .hero-content{position:relative;z-index:2}
+  .hero-content{position:relative;z-index:2;max-width:540px;margin:0 auto;padding:0 12px}
   .hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(52px,8vw,96px);line-height:1.05;letter-spacing:.02em;margin:28px 0 8px}
   .hero h1 em{font-style:italic;color:var(--champagne)}
   .hero .eyebrow{color:var(--champagne)}
-  .hero .sottotitolo{font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#ece5d3;margin-top:18px;font-weight:500}
-  .hero p.intro{max-width:560px;margin:34px auto 0;color:#e8e2d2;font-size:18px}
-  .btn{display:inline-block;margin-top:48px;padding:17px 52px;border:1px solid var(--oro-chiaro);color:var(--crema);text-decoration:none;font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;transition:background .35s,color .35s}
+  .hero .sottotitolo{font-size:14px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:#ece5d3;margin-top:18px;font-weight:500}
+  .hero p.intro{max-width:480px;margin:34px auto 0;color:#e8e2d2;font-size:18px}
+  .btn{display:inline-block;margin-top:48px;padding:17px 52px 17px calc(52px + .24em);max-width:100%;border:1px solid var(--oro-chiaro);color:var(--crema);text-decoration:none;font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;transition:background .35s,color .35s}
   .btn:hover{background:var(--oro);color:var(--verde-profondo)}
-  .hero .voto{margin-top:44px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#d8d2c2;font-weight:500}
+  .hero .voto{margin-top:44px;font-size:14px;letter-spacing:.16em;padding-left:.16em;text-transform:uppercase;color:#d8d2c2;font-weight:500}
   .hero .voto strong{color:var(--champagne);font-weight:500}
 
   section{padding:130px 0}
@@ -122,6 +122,40 @@
   .wa{position:fixed;right:26px;bottom:26px;z-index:20;width:60px;height:60px;border-radius:50%;border:1px solid rgba(224,205,163,.75);background:var(--verde-profondo);color:var(--crema);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(46,56,44,.28);transition:background .3s,transform .3s}
   .wa:hover{background:var(--verde-profondo);transform:translateY(-2px)}
   .wa svg{width:27px;height:27px;fill:currentColor}
+
+  /* Alinhamento no celular: tudo contido e centralizado */
+  body{overflow-x:hidden}
+  @media(max-width:640px){
+    .wrap{padding:0 24px}
+    header{padding:26px 0}
+    .header-inner{justify-content:center;text-align:center}
+    .logo .sotto{padding-left:.38em}
+    .hero{padding:150px 0 96px}
+    .hero .arco{width:calc(100vw - 36px);top:92px;height:calc(100% - 130px);border-radius:999px 999px 0 0}
+    .hero .arco::after{border-radius:999px 999px 0 0}
+    .hero-content{max-width:calc(100vw - 96px);padding:0}
+    .hero .eyebrow{font-size:11.5px;letter-spacing:.26em;padding-left:.26em;line-height:2}
+    .hero .eyebrow .lb,.hero .sottotitolo .lb{display:block}
+    .hero h1{font-size:47px;line-height:1.14;margin:24px 0 6px}
+    .hero .sottotitolo{font-size:12.5px;letter-spacing:.2em;padding-left:.2em;line-height:2.1;margin-top:20px}
+    .hero p.intro{max-width:300px;font-size:16.5px;line-height:1.7;margin-top:26px}
+    .hero .btn{display:block;width:100%;max-width:300px;margin:40px auto 0;padding:16px 12px 16px calc(12px + .2em);font-size:12.5px;letter-spacing:.2em;text-align:center}
+    .hero .voto{font-size:12.5px;margin-top:34px}
+    .testata h2{font-size:36px}
+    .filo-testo{text-align:center}
+    .filo-testo .firma small{padding-left:.24em}
+    .ritratto{max-width:340px}
+    .voce{gap:18px;padding:34px 2px}
+    .voce h3{font-size:27px}
+    .rec{padding:0 4px}
+    .rec .stelle{padding-left:.4em}
+    .contatto-blocco{text-align:center}
+    .orari td:first-child{text-align:left}
+    .cta-finale .btn{display:block;width:100%;max-width:320px;margin:40px auto 0;padding:16px 12px 16px calc(12px + .2em);font-size:12.5px;letter-spacing:.2em}
+    footer .sotto{padding-left:.38em}
+    footer p{font-size:14px;line-height:1.9}
+    .wa{right:18px;bottom:18px;width:54px;height:54px}
+  }
 </style>
 </head>
 <body>
@@ -144,9 +178,9 @@
 <div class="hero">
   <div class="arco"></div>
   <div class="wrap hero-content">
-    <div class="eyebrow">Studio di estetica avanzata · Como</div>
-    <h1>La bellezza nasce<br>dalla <em>precisione</em></h1>
-    <div class="sottotitolo">Extension ciglia · Laminazione · Brow design</div>
+    <div class="eyebrow"><span class="lb">Studio di estetica</span> <span class="lb">avanzata · Como</span></div>
+    <h1>La bellezza<br>nasce dalla<br><em>precisione</em></h1>
+    <div class="sottotitolo"><span class="lb">Extension ciglia</span> <span class="lb">Laminazione · Brow design</span></div>
     <p class="intro">Ogni sguardo viene studiato nelle sue proporzioni, con tecnica, esperienza e attenzione a ogni dettaglio. Perché valorizzare un volto è un'arte.</p>
     <a class="btn" href="https://wa.me/393776964818" target="_blank" rel="noopener">Prenota la consulenza</a>
     <div class="voto"><strong>4,9</strong> su Google · 69 recensioni</div>
